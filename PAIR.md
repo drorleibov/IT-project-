@@ -28,3 +28,16 @@ ChatGPT assisted with collection commands, troubleshooting, and organizing and w
 ChatGPT was used to explain commands, guide the implementation process, and help troubleshoot errors. The team performed the steps, executed the commands, and checked the results.
 
 The AI prompts and descriptions of how ChatGPT was used for Homework 3 and Homework 4 are documented in `AI_PROMPTS.md`.
+## Homework 5
+
+### Server Deployment and Scheduled Data Collection
+
+- **Dror:** Transferred the project to the course server using `rsync`, connected using SSH, tested `bin/collect.sh` on the server, and configured automatic data collection using cron.
+- **Ofir:** Responsible for reviewing the automatically collected data and checking that the collection frequency and file structure meet the project requirements.
+- **Both:** Responsible for reviewing the project documentation and verifying the final results before submission.
+
+### AI Assistance
+
+ChatGPT was used to explain the commands, guide the server deployment and cron configuration, and help troubleshoot connection issues.
+
+The AI prompts and descriptions of how ChatGPT was used for Homework 5 are documented in `AI_PROMPTS.md`.

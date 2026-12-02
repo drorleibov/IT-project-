@@ -168,4 +168,6 @@ This is a planning estimate, not a measured CSV size. It will be revised after n
 The conservative raw-content budget plus the CSV estimate is:
 `52,416,000 + 104,832,000 = 157,248,000 bytes`, approximately **157.2 MB**, before filesystem overhead, Git history, and other project files. Both data outputs are expected to fit within the 500 MB project limit under these assumptions. We will monitor actual disk usage and revise the plan if necessary.
 
-The current four manual daily samples are an initial exercise stage; five-minute automated collection has not yet been implemented.
+The initial manual daily samples were collected as part of Homework 3. During Homework 5, we transferred the project to the course server and configured cron to run `bin/collect.sh` every five minutes.
+
+On December 2, 2026, we verified that new JSON files were automatically created at five-minute intervals. Collection timestamps, directory names, and filenames continue to use UTC.

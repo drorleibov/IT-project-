@@ -19,3 +19,14 @@ We used ChatGPT to understand the commands, develop and test the data collection
 "אנחנו צריכות עזרה בתרגיל 4 בקורס יסודות טכנולוגיית מידע, בעיקר בכתיבת הסקריפט collect.sh עבור הפרויקט שלנו. תעזור לנו להתקדם שלב אחר שלב ולהבין כיצד להשתמש בפקודות curl, jq ו־IO Redirection כדי לאסוף נתונים באופן אוטומטי ולשמור אותם בתיקיות ובקבצים המתאימים לפי חוזה הפרויקט. אנחנו רוצות להבין כל פקודה לפני שאנחנו משתמשות בה ולבצע את הפעולות בעצמנו. נשלח לך את הפלטים ואת השגיאות שנקבל כדי שתעזור לנו להבין ולתקן אותן. חשוב לנו לשמור על מבנה הנתונים הקיים ולהיצמד להוראות המרצה ולחומר הנלמד."
 
 We wrote and ran the commands, tested the script, checked the JSON output, resolved errors, and uploaded the completed script to GitHub.
+---
+
+## AI Assistance – Homework 5
+
+We used ChatGPT to understand the assignment, transfer the project to the course server, configure automatic data collection using cron, and troubleshoot connection issues.
+
+**Prompt:**
+
+"אני צריכה שתעזור לי לבצע את תרגיל 5 בקורס יסודות טכנולוגיית מידע. תסביר לי את כל השלבים בצורה מפורטת וברמה של סטודנטית, בלי לדלג על שום דבר. בחלק של הפרויקט תעזור לי להבין איך להעביר את הפרויקט לשרת הקורס באמצעות rsync, להתחבר באמצעות ssh ולהגדיר הרצה אוטומטית של collect.sh כל חמש דקות בהתאם לתכנון שלנו. תעזור לי לבדוק את התוצאות ולהבין איך להתמודד עם תקלות, תוך היצמדות לחומר שנלמד בקורס."
+
+We executed the commands ourselves, checked the transferred files, tested the collection script manually on the server, and configured the scheduled execution.
