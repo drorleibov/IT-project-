@@ -58,6 +58,8 @@ Initial samples:
 
 Each initial file is 868 bytes; the four files total 3,472 bytes.
 
+Files collected by the automated script on the server measure about 1,925 bytes each, within the 2,000-byte conservative budget.
+
 Prices, quantities, and timestamps vary. Provider names, the currency pair, and the retained depth are fixed project settings.
 
 Limitations:
@@ -71,6 +73,8 @@ Limitations:
 - Missing samples will remain missing; we will not fabricate or backdate observations.
 
 Initial checks confirmed empty Kraken error arrays and five retained entries on each side at both exchanges. Source timestamps were also inspected where available.
+
+Since Homework 6, `bin/collect.sh` runs every curl request with `--retry 3 --retry-delay 5`, `--max-time 60` and a `--user-agent` that identifies the project. A response is accepted only if its HTTP response code is 200. Each response is first saved outside `raw/` and checked to be non-empty, valid JSON containing the expected fields; only then is the merged file moved into `raw/YYYY-mm-dd/` with `mv`. A session that fails any check produces no file, so missing samples remain missing.
 
 ## 3. Planned Dataset Schema
 

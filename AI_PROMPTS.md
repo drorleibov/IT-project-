@@ -30,3 +30,12 @@ We used ChatGPT to understand the assignment, transfer the project to the course
 "אני צריכה שתעזור לי לבצע את תרגיל 5 בקורס יסודות טכנולוגיית מידע. תסביר לי את כל השלבים בצורה מפורטת וברמה של סטודנטית, בלי לדלג על שום דבר. בחלק של הפרויקט תעזור לי להבין איך להעביר את הפרויקט לשרת הקורס באמצעות rsync, להתחבר באמצעות ssh ולהגדיר הרצה אוטומטית של collect.sh כל חמש דקות בהתאם לתכנון שלנו. תעזור לי לבדוק את התוצאות ולהבין איך להתמודד עם תקלות, תוך היצמדות לחומר שנלמד בקורס."
 
 We executed the commands ourselves, checked the transferred files, tested the collection script manually on the server, and configured the scheduled execution.
+
+---
+## AI Assistance – Homework 6
+We used Claude (Anthropic) to understand the curl options required in the assignment and to add response-code and data-validation checks to collect.sh.
+
+**Prompt:**
+"I need help with the project question of Homework 6. Update collect.sh so every curl runs with --retry, --retry-delay, --max-time and --user-agent, the script checks that the response code is 200, and the file is first saved outside raw/, validated, and only then moved with mv. Keep the existing structure and use only tools from the course."
+
+We tested the script, checked the JSON output, and uploaded it to GitHub.

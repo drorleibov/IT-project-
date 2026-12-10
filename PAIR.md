@@ -41,3 +41,8 @@ The AI prompts and descriptions of how ChatGPT was used for Homework 3 and Homew
 ChatGPT was used to explain the commands, guide the server deployment and cron configuration, and help troubleshoot connection issues.
 
 The AI prompts and descriptions of how ChatGPT was used for Homework 5 are documented in `AI_PROMPTS.md`.
+
+## Homework 6
+### Making collect.sh More Robust
+- **Ofir:** Rewrote `bin/collect.sh` for robustness: added `--retry`, `--retry-delay`, `--max-time` and a project `--user-agent` to every curl request; added the HTTP 200 response-code check; added the validation step (non-empty, valid JSON, expected fields) before moving files into `raw/` with `mv`. Tested the script locally, updated `SOURCE.md`, `PAIR.md` and `AI_PROMPTS.md`, and pushed the changes to GitHub.
+- **Dror:** Updated the script on the course server so the scheduled collection uses the new version.
