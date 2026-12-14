@@ -47,13 +47,8 @@ The AI prompts and descriptions of how ChatGPT was used for Homework 5 are docum
 - **Ofir:** Rewrote `bin/collect.sh` for robustness: added `--retry`, `--retry-delay`, `--max-time` and a project `--user-agent` to every curl request; added the HTTP 200 response-code check; added the validation step (non-empty, valid JSON, expected fields) before moving files into `raw/` with `mv`. Tested the script locally, updated `SOURCE.md`, `PAIR.md` and `AI_PROMPTS.md`, and pushed the changes to GitHub.
 - **Dror:** Updated the script on the course server so the scheduled collection uses the new version.
 ## Homework 7
-
-### Data Normalization and Missing-Snapshot Detection
-
-- **Ofir:** Implemented `normalise.sh` using Bash, jq and sort. Verified the CSV schema, row count, price ranking and reproducibility using SHA-256 checksums. Implemented `gaps.sh`, checked its syntax and uploaded the script to GitHub.
-- **Dror:** Verified the cron configuration on the course server, checked the number of collected JSON files, and provided the first and latest observed collection times.
-- **Both:** Responsible for reviewing the implementation, validating both scripts against the complete server dataset and ensuring that the documentation meets the project requirements.
+- **Ofir:** Led the implementation of Homework 7, developed `normalise.sh` and `gaps.sh`, performed local testing, verified the CSV schema and row count, and tested reproducibility using SHA-256 checksums. Updated the normalization script to handle invalid snapshots, maintained the project documentation (`SOURCE.md`, `PAIR.md` and `AI_PROMPTS.md`), and committed and pushed the changes to GitHub.
+- **Dror:** Verified the cron configuration, tested both scripts on the course server, identified the invalid JSON snapshot, and validated the corrected normalization script against the server dataset.
 
 ### AI Assistance
-
-ChatGPT assisted with understanding the assignment requirements, developing both scripts, explaining Bash and jq commands, and interpreting the test results. The team executed the commands and reviewed the outputs.
+ChatGPT assisted with script development, command explanations, troubleshooting and reviewing the test results.

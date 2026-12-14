@@ -49,5 +49,4 @@ We used ChatGPT to understand the assignment requirements, develop the normaliza
 
 "אנחנו צריכות עזרה בתרגיל 7 בקורס יסודות טכנולוגיית מידע, בעיקר בחלק של הפרויקט. תעזור לנו להבין כיצד לבנות את הסקריפט normalise.sh באמצעות Bash, jq ו־sort, כדי לאחד את כל קובצי הנתונים שאספנו לקובץ CSV אחד בהתאם לסכמה שהגדרנו ב־SOURCE.md. בנוסף, תעזור לנו לבנות את הסקריפט gaps.sh לזיהוי דגימות חסרות בהתאם לתדירות האיסוף שהגדרנו ב־cron. אנחנו רוצות להתקדם צעד אחר צעד, להבין את הפקודות ולבצע את הפעולות בעצמנו. נשלח לך את הפלטים כדי שתעזור לנו לבדוק את תקינות התוצאות ולפתור בעיות במידת הצורך. חשוב לנו לשמור על מבנה הפרויקט הקיים ולהיצמד להוראות המרצה ולחומר שנלמד בקורס."
 
-We executed the commands ourselves, reviewed the scripts, checked the CSV structure and row count, verified that repeated executions produced identical results, and checked the scheduled collection on the course server. Full server-side validation remains pending.
-
+We executed the commands ourselves, reviewed the scripts, checked the CSV structure and row count, and verified that repeated executions produced identical results. ChatGPT also assisted in updating `normalise.sh` to skip invalid snapshots, print a warning, and continue processing without modifying the original raw data. Following the correction, both scripts were successfully tested on the course server, producing the expected results.
