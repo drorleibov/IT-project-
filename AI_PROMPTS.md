@@ -39,3 +39,15 @@ We used Claude (Anthropic) to understand the curl options required in the assign
 "I need help with the project question of Homework 6. Update collect.sh so every curl runs with --retry, --retry-delay, --max-time and --user-agent, the script checks that the response code is 200, and the file is first saved outside raw/, validated, and only then moved with mv. Keep the existing structure and use only tools from the course."
 
 We tested the script, checked the JSON output, and uploaded it to GitHub.
+---
+
+## AI Assistance – Homework 7
+
+We used ChatGPT to understand the assignment requirements, develop the normalization and missing-snapshot detection scripts, and troubleshoot issues during the project.
+
+**Prompt (summary of our requests):**
+
+"אנחנו צריכות עזרה בתרגיל 7 בקורס יסודות טכנולוגיית מידע, בעיקר בחלק של הפרויקט. תעזור לנו להבין כיצד לבנות את הסקריפט normalise.sh באמצעות Bash, jq ו־sort, כדי לאחד את כל קובצי הנתונים שאספנו לקובץ CSV אחד בהתאם לסכמה שהגדרנו ב־SOURCE.md. בנוסף, תעזור לנו לבנות את הסקריפט gaps.sh לזיהוי דגימות חסרות בהתאם לתדירות האיסוף שהגדרנו ב־cron. אנחנו רוצות להתקדם צעד אחר צעד, להבין את הפקודות ולבצע את הפעולות בעצמנו. נשלח לך את הפלטים כדי שתעזור לנו לבדוק את תקינות התוצאות ולפתור בעיות במידת הצורך. חשוב לנו לשמור על מבנה הפרויקט הקיים ולהיצמד להוראות המרצה ולחומר שנלמד בקורס."
+
+We executed the commands ourselves, reviewed the scripts, checked the CSV structure and row count, verified that repeated executions produced identical results, and checked the scheduled collection on the course server. Full server-side validation remains pending.
+

@@ -76,9 +76,9 @@ Initial checks confirmed empty Kraken error arrays and five retained entries on 
 
 Since Homework 6, `bin/collect.sh` runs every curl request with `--retry 3 --retry-delay 5`, `--max-time 60` and a `--user-agent` that identifies the project. A response is accepted only if its HTTP response code is 200. Each response is first saved outside `raw/` and checked to be non-empty, valid JSON containing the expected fields; only then is the merged file moved into `raw/YYYY-mm-dd/` with `mv`. A session that fails any check produces no file, so missing samples remain missing.
 
-## 3. Planned Dataset Schema
+## 3. Dataset Schema
 
-The future normalized table will be stored as `data/dataset.csv`, with one header row.
+The normalized table is stored as `data/dataset.csv`, with one header row.
 
 One row represents one price level, on one side, at one exchange, within one collection session. A complete session produces 20 rows: two exchanges times two sides times five levels. The four initial sessions should therefore produce 80 data rows.
 
@@ -164,10 +164,10 @@ Filesystem block allocation and directories consume additional space. For exampl
 Expected rows:
 `26,208 * 20 = 524,160 data rows`, plus one header.
 
-The normalized file has not yet been generated. Assuming an average of 200 bytes per row, including separators and newline:
+The normalized file has now been generated and tested locally. Assuming an average of 200 bytes per row, including separators and newline:
 `524,160 * 200 = 104,832,000 bytes`, approximately **104.8 MB**, plus the small header.
 
-This is a planning estimate, not a measured CSV size. It will be revised after normalization is implemented.
+This is a planning estimate, not a measured CSV size. It will be revised after measuring the full normalized dataset.
 
 The conservative raw-content budget plus the CSV estimate is:
 `52,416,000 + 104,832,000 = 157,248,000 bytes`, approximately **157.2 MB**, before filesystem overhead, Git history, and other project files. Both data outputs are expected to fit within the 500 MB project limit under these assumptions. We will monitor actual disk usage and revise the plan if necessary.
@@ -175,3 +175,24 @@ The conservative raw-content budget plus the CSV estimate is:
 The initial manual daily samples were collected as part of Homework 3. During Homework 5, we transferred the project to the course server and configured cron to run `bin/collect.sh` every five minutes.
 
 On December 2, 2026, we verified that new JSON files were automatically created at five-minute intervals. Collection timestamps, directory names, and filenames continue to use UTC.
+## 7. Data Normalization and Missing Snapshots – Homework 7
+
+### Data Normalization
+
+The `normalise.sh` script converts all collected JSON snapshots under `raw/` into a single CSV file at `data/dataset.csv`.
+
+The script removes the previous CSV file before each execution, uses `jq` to extract and normalize the data, and uses `sort` to process the raw files in a consistent order. The output follows the eight-column schema defined in Section 3, including a header row.
+
+Each complete snapshot produces 20 data rows. Bid prices are ranked in descending order, and ask prices are ranked in ascending order. Invalid or incomplete snapshots are reported rather than silently ignored.
+
+Local testing on six JSON files produced 120 data rows and one header row. Two consecutive executions produced identical SHA-256 checksums, confirming that the script is deterministic for the same input data.
+
+### Missing Snapshots
+
+The `gaps.sh` script checks for missing JSON files according to the scheduled collection frequency of five minutes. It uses UTC and compares the expected filenames with the files stored under `raw/`.
+
+The first observed scheduled snapshot was collected on December 2, 2026, at 12:00 UTC. This time is used as the starting point for the missing-snapshot check, pending confirmation of the exact cron activation time.
+
+On December 14, 2026, we confirmed that the cron job was configured on Dror's course server account and that 3,479 JSON files were present.
+
+Full validation of both scripts on the server dataset remains pending. Missing observations are not fabricated or backdated.
