@@ -195,4 +195,12 @@ The first observed scheduled snapshot was collected on December 2, 2026, at 12:0
 
 On December 14, 2026, we confirmed that the cron job was configured on Dror's course server account and that 3,479 JSON files were present.
 
-Full validation of both scripts on the server dataset remains pending. Missing observations are not fabricated or backdated.
+Both scripts were successfully tested on the course server on December 14, 2026. Out of 3,486 JSON files, one invalid snapshot (`raw/2026-12-09/1000.json`) was identified.
+
+The normalization script was updated to print a warning, skip invalid or incomplete snapshots, and continue processing the remaining files without modifying the original raw data.
+
+The resulting CSV contained 69,700 data rows and one header row, matching the expected output for 3,485 valid snapshots.
+
+The `gaps.sh` script completed without reporting missing files during the checked period. File existence and data validity are checked separately.
+
+Missing observations are not fabricated or backdated.
