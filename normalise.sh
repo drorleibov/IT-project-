@@ -9,7 +9,7 @@ rm -f data/dataset.csv
 echo "snapshot_id,collected_at_utc,exchange,pair,side,level,price_usd,quantity_btc" > data/dataset.csv
 
 while IFS= read -r file; do
-    if ! jq -er --arg file "$file" '
+    if rows=$(jq -er --arg file "$file" '
         def rows($book; $time; $exchange; $side):
             if ($book | type) != "array" or
                ($book | length) != 5 or
@@ -39,9 +39,9 @@ while IFS= read -r file; do
             rows($s.bitstamp.asks;
                  $s.bitstamp_collected_at_utc; "bitstamp"; "ask")
         end
-    ' "$file" >> data/dataset.csv; then
-        echo "Invalid or incomplete snapshot: $file" >&2
-        rm -f data/dataset.csv
-        exit 1
+    ' "$file" 2>/dev/null); then
+        printf '%s\n' "$rows" >> data/dataset.csv
+    else
+        echo "Warning: skipping invalid or incomplete snapshot: $file" >&2
     fi
 done < <(find raw -type f -name '*.json' | LC_ALL=C sort)
