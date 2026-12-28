@@ -53,6 +53,16 @@ The AI prompts and descriptions of how ChatGPT was used for Homework 5 are docum
 ### AI Assistance
 ChatGPT assisted with script development, command explanations, troubleshooting and reviewing the test results.
 
+## Homework 8
+
+- **Dror:** Led the analysis stage, developed `analyse.sh`
+  with ChatGPT assistance, tested the script on the course
+  server, and documented the AI usage.
+
+- **Ofir:** Tested the analysis script locally, reviewed
+  the generated `findings.csv` file, and checked that
+  the results addressed the research question.
+
 ## Homework 9 - Docker
 
 Ofir and Dror worked together on the Docker implementation,
