@@ -50,3 +50,15 @@ We used ChatGPT to understand the assignment requirements, develop the normaliza
 "אנחנו צריכות עזרה בתרגיל 7 בקורס יסודות טכנולוגיית מידע, בעיקר בחלק של הפרויקט. תעזור לנו להבין כיצד לבנות את הסקריפט normalise.sh באמצעות Bash, jq ו־sort, כדי לאחד את כל קובצי הנתונים שאספנו לקובץ CSV אחד בהתאם לסכמה שהגדרנו ב־SOURCE.md. בנוסף, תעזור לנו לבנות את הסקריפט gaps.sh לזיהוי דגימות חסרות בהתאם לתדירות האיסוף שהגדרנו ב־cron. אנחנו רוצות להתקדם צעד אחר צעד, להבין את הפקודות ולבצע את הפעולות בעצמנו. נשלח לך את הפלטים כדי שתעזור לנו לבדוק את תקינות התוצאות ולפתור בעיות במידת הצורך. חשוב לנו לשמור על מבנה הפרויקט הקיים ולהיצמד להוראות המרצה ולחומר שנלמד בקורס."
 
 We executed the commands ourselves, reviewed the scripts, checked the CSV structure and row count, and verified that repeated executions produced identical results. ChatGPT also assisted in updating `normalise.sh` to skip invalid snapshots, print a warning, and continue processing without modifying the original raw data. Following the correction, both scripts were successfully tested on the course server, producing the expected results.
+
+---
+
+## AI Assistance - Homework 8
+
+We used ChatGPT to understand the assignment requirements, develop the analysis script, select relevant metrics for our research question, and troubleshoot technical issues.
+
+**Prompt (summary of our requests):**
+
+"אנחנו צריכות עזרה בשאלה 3 בתרגיל 8 בקורס יסודות טכנולוגיות מידע. תעזור לנו לבנות סקריפט analyse.sh באמצעות Bash ו-jq שינתח את הנתונים שאספנו בהתאם לשאלת המחקר שלנו. אנחנו רוצות לבדוק את פערי מחירי הקנייה והמכירה בין Kraken ו-Bitstamp לאורך שעות היום ואת הקשר שלהם למרווחי המחירים ולכמויות הביטקוין בחמש רמות המחיר. תעזור לנו ליצור קובץ findings.csv שיתאים גם להצגת הממצאים בהמשך הפרויקט. תסביר לנו את הקוד שלב אחרי שלב ותעזור לנו לבדוק את התוצאות."
+
+ChatGPT suggested the analysis approach and generated code for the script, including the hourly averages and the comparison between high and low price gaps. We entered and executed the code on the course server, reviewed the output, and verified that all 5,795 valid snapshots were included in the analysis. We also checked the structure of findings.csv and examined the results in relation to our research question.
