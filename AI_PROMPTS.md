@@ -62,3 +62,15 @@ We used ChatGPT to understand the assignment requirements, develop the analysis 
 "אנחנו צריכות עזרה בשאלה 3 בתרגיל 8 בקורס יסודות טכנולוגיות מידע. תעזור לנו לבנות סקריפט analyse.sh באמצעות Bash ו-jq שינתח את הנתונים שאספנו בהתאם לשאלת המחקר שלנו. אנחנו רוצות לבדוק את פערי מחירי הקנייה והמכירה בין Kraken ו-Bitstamp לאורך שעות היום ואת הקשר שלהם למרווחי המחירים ולכמויות הביטקוין בחמש רמות המחיר. תעזור לנו ליצור קובץ findings.csv שיתאים גם להצגת הממצאים בהמשך הפרויקט. תסביר לנו את הקוד שלב אחרי שלב ותעזור לנו לבדוק את התוצאות."
 
 ChatGPT suggested the analysis approach and generated code for the script, including the hourly averages and the comparison between high and low price gaps. We entered and executed the code on the course server, reviewed the output, and verified that all 5,795 valid snapshots were included in the analysis. We also checked the structure of findings.csv and examined the results in relation to our research question.
+
+## Homework 9 - Docker
+
+Tool: ChatGPT
+
+We used ChatGPT to understand the Docker requirements,
+identify the required packages, assist with writing the
+Dockerfile and explain the Docker commands.
+
+We also used it to review the build and execution results.
+The Docker image was built and tested in our Ubuntu
+environment.

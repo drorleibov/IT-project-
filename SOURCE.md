@@ -204,3 +204,18 @@ The resulting CSV contained 69,700 data rows and one header row, matching the ex
 The `gaps.sh` script completed without reporting missing files during the checked period. File existence and data validity are checked separately.
 
 Missing observations are not fabricated or backdated.
+
+## Homework 9 - Docker validation
+
+On December 28, 2026, the Docker image was successfully built
+using docker build -t btc-orderbook .
+
+The command docker run --rm btc-orderbook completed with
+exit code 0. The collection, normalization and analysis
+scripts ran sequentially.
+
+The analysis included seven snapshots: six existing snapshots
+and one newly collected snapshot. The output contained three
+High_gap samples and four Low_gap samples.
+
+The project continues to use UTC timestamps.
